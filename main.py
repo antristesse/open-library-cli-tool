@@ -35,20 +35,31 @@ def display_results(records):
 def main():
     """Entry point"""
     subject = input("Enter a subject: ").strip()
-
     if not subject:
         print("Please enter a subject")
         return
 
     data = fetch_data(subject)
-
     records = process_data(data)
-
     if not records:
         print("No data returned.")
         return
-
     display_results(records)
+
+    query=input("\nEnter a book title for more details: ").strip().lower()
+    results=[
+        r for r in records
+        if r.get("title","").lower()==query
+    ]
+    if not results:
+        print("Book not found.")
+        return
+    book=results[0]
+    print("\nBook details:")
+    print(f"Title: {book['title']}")
+    print(f"Author: {book['author']}")
+    print(f"Publication year: {book['year']}")
+    print(f"Series name: {', '.join(book['series_name'])}")
 
 if __name__ == "__main__":
     main()
