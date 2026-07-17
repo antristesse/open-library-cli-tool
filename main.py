@@ -1,9 +1,19 @@
 import requests
 
-API_URL = "https://openlibrary.org/subjects/fantasy.json"
+def fetch_data(subject):
+    """Fetch books by subject from Open Library API."""
+    API_URL = f"https://openlibrary.org/search.json?subject={subject}"
+    response = requests.get(API_URL)
+    response.raise_for_status()
+    return response.json()
 
-response = requests.get(API_URL)
+def main():
+    subject = input("Enter a subject: ")
 
-data = response.json()
+    data = fetch_data(subject)
 
-print(data.keys())
+    print(data.keys())
+
+
+if __name__ == "__main__":
+    main()
