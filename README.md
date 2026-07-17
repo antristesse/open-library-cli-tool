@@ -1,8 +1,8 @@
-Open Library CLI Tool
+# Open Library CLI Tool
 
 ## Description
 
-A tool that searches for books using the Open Library API. Users can search books by subject and view details about a selected book.
+A tool that searches for books using the Open Library API. Users can search books by subject and view details about a selected book. The book title search allows users to enter part of a title instead of the full title.
 
 ## API Used
 
@@ -10,18 +10,8 @@ https://openlibrary.org/search.json
 
 ## How to Run
 
-Install
+Install dependencies:
 
+```bash
 pip install -r requirements.txt
-
-Run the program:
-
-python main.py
-
-Enter a subject when prompted.
-Enter a book title when promted.
-
-Example:
-
-Enter a subject: magic
-Enter a book title: A Wizard of Earthsea 
+run main.py
