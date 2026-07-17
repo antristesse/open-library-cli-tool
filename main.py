@@ -49,7 +49,7 @@ def main():
     query=input("\nEnter a book title for more details: ").strip().lower()
     results=[
         r for r in records
-        if r.get("title","").lower()==query
+        if query in r.get("title","").lower()
     ]
     if not results:
         print("Book not found.")
